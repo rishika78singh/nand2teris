@@ -28,7 +28,7 @@ This repository contains the complete implementation for the Nand to Tetris I Ca
 
 | Parameter | Formula | Value |
 | :--- | :--- | :--- |
-| **Roll Number** | `2501730363` | Last two digits = **63** |
+| **Roll Number** | `2501730405` | Last two digits = **63** |
 | **K** | Personal Number | **63** |
 | **Starting Screen Row** | Row $K$ | **Row 63** (Rows 63 to 82) |
 | **Box Height** | Fixed specification | **20 screen rows** |
