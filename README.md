@@ -17,12 +17,7 @@ This repository contains the complete implementation for the Nand to Tetris I Ca
 
 ---
 
-## 🖥️ Screen Simulator Output
-![Hack Computer Screen Simulator](images/simulator_screenshot.png)
 
-*Interactive Hack Computer Screen Simulator rendering the box program with live CPU diagnostics and controls.*
-
----
 
 ## 📐 Personal Parameter Calculations (K = 63)
 
