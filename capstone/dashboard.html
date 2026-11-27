@@ -1,0 +1,652 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAND2Tetris | Capstone Dashboard</title>
+
+<style>
+:root {
+  --bg: #0b1120;
+  --panel: #131e32;
+  --panel2: #1b2b45;
+  --blue: #60a5fa;
+  --text: #edf4ff;
+  --muted: #9aacc5;
+  --green: #4ade80;
+  --border: #293c56;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+header {
+  height: 72px;
+  padding: 0 35px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #101a2d;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.logo span { color: var(--blue); }
+
+.status {
+  color: var(--green);
+  font-size: 12px;
+}
+
+.layout {
+  display: flex;
+  min-height: calc(100vh - 72px);
+}
+
+aside {
+  width: 230px;
+  padding: 25px 15px;
+  background: #101a2d;
+  border-right: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.nav-label {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 2px;
+  padding: 10px;
+}
+
+nav button {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin: 5px 0;
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  border-radius: 8px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+nav button:hover,
+nav button.active {
+  background: #203653;
+  color: white;
+}
+
+main {
+  padding: 35px;
+  width: 100%;
+  max-width: 1500px;
+  margin: auto;
+}
+
+section { display: none; }
+section.active { display: block; }
+
+.eyebrow {
+  color: var(--blue);
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: clamp(28px, 4vw, 42px);
+  margin: 12px 0;
+}
+
+h2 { font-size: 24px; }
+
+.subtitle {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.hero {
+  padding: 40px;
+  border-radius: 18px;
+  background: linear-gradient(120deg,#183658,#19233d);
+  border: 1px solid #315071;
+  margin-bottom: 25px;
+}
+
+.hero h1 span { color: var(--blue); }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 16px;
+  margin: 25px 0;
+}
+
+.card, .panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 22px;
+}
+
+.card .number {
+  font-size: 30px;
+  font-weight: 800;
+  margin: 13px 0 5px;
+}
+
+.card p, .muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 16px;
+}
+
+.panel { margin-bottom: 18px; }
+
+.panel h3 { margin-top: 0; }
+
+.tag {
+  display: inline-block;
+  background: #1d3857;
+  color: #93c5fd;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  margin: 3px;
+}
+
+.action {
+  display: inline-block;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #3b82f6;
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  cursor: pointer;
+  margin: 5px 5px 5px 0;
+}
+
+.action:hover { background: #2563eb; }
+
+.code {
+  background: #080e19;
+  color: #93c5fd;
+  padding: 17px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-family: Consolas, monospace;
+  line-height: 1.8;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+td, th {
+  padding: 15px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.pass {
+  color: var(--green);
+  font-weight: bold;
+}
+
+iframe {
+  width: 100%;
+  height: 790px;
+  border: none;
+  border-radius: 10px;
+  background: #1e1e2e;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 25px;
+  border-top: 1px solid var(--border);
+}
+
+@media(max-width:900px) {
+  .cards { grid-template-columns: repeat(2,1fr); }
+  .layout { display: block; }
+  aside {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  nav { display: flex; flex-wrap: wrap; }
+  nav button { width: auto; }
+  main { padding: 18px; }
+}
+
+@media(max-width:550px) {
+  .grid { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: repeat(2,1fr); }
+  header { padding: 0 15px; }
+  .hero { padding: 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">NAND<span>2</span>TETRIS.</div>
+  <div class="status">● CAPSTONE PROJECT</div>
+</header>
+
+<div class="layout">
+
+<aside>
+  <div class="nav-label">MAIN MENU</div>
+  <nav>
+    <button class="active" onclick="showPage('overview',this)">⌂ Overview</button>
+    <button onclick="showPage('architecture',this)">▦ Architecture</button>
+    <button onclick="showPage('assembler',this)">⌘ Assembler</button>
+    <button onclick="showPage('simulator',this)">▣ Live Simulator</button>
+    <button onclick="showPage('testing',this)">✓ Test Results</button>
+    <button onclick="showPage('parameters',this)">◈ Parameters</button>
+    <button onclick="showPage('documentation',this)">▤ Documentation</button>
+  </nav>
+</aside>
+
+<main>
+
+<!-- OVERVIEW -->
+<section id="overview" class="active">
+
+<div class="hero">
+  <div class="eyebrow">NAND TO TETRIS · COURSE CAPSTONE</div>
+  <h1>Make the Computer <span>Draw a Box.</span></h1>
+  <p class="subtitle">
+    Designing a functional Hack Computer using HDL,
+    a custom Python assembler and Hack Assembly programming.
+  </p>
+
+  <button class="action"
+    onclick="showPage('simulator',document.querySelectorAll('nav button')[3])">
+    Launch Simulator →
+  </button>
+
+  <button class="action"
+    onclick="showPage('architecture',document.querySelectorAll('nav button')[1])">
+    Explore Architecture
+  </button>
+</div>
+
+<div class="cards">
+  <div class="card">
+    <div>⚙️ Processor</div>
+    <div class="number">Hack CPU</div>
+    <p>Computer architecture</p>
+  </div>
+
+  <div class="card">
+    <div>⌘ Assembler</div>
+    <div class="number">2-Pass</div>
+    <p>Python implementation</p>
+  </div>
+
+  <div class="card">
+    <div>▣ Box Width</div>
+    <div class="number">64 px</div>
+    <p>Four memory words</p>
+  </div>
+
+  <div class="card">
+    <div>✓ Benchmarks</div>
+    <div class="number">4/4</div>
+    <p>All comparisons passed</p>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>Project Overview</h2>
+  <p class="subtitle">
+    This project implements a Hack Computer system and a
+    two-pass assembler. The Box program uses keyboard input
+    and memory-mapped screen output to draw a rectangular
+    shape on the computer screen.
+  </p>
+</div>
+
+<div class="grid">
+  <div class="panel">
+    <h3>Hardware Implementation</h3>
+    <p class="muted">CPU · Memory · Computer</p>
+    <span class="tag">HDL</span>
+    <span class="tag">Hack Architecture</span>
+  </div>
+
+  <div class="panel">
+    <h3>Software Implementation</h3>
+    <p class="muted">Assembler · Assembly Program</p>
+    <span class="tag">Python 3</span>
+    <span class="tag">Hack Assembly</span>
+  </div>
+</div>
+
+</section>
+
+<!-- ARCHITECTURE -->
+<section id="architecture">
+
+<div class="eyebrow">SYSTEM DESIGN</div>
+<h1>Hardware Architecture</h1>
+<p class="subtitle">
+  The major components of the Hack Computer.
+</p>
+
+<div class="grid">
+
+  <div class="panel">
+    <h3>01 · CPU</h3>
+    <p class="muted">Central Processing Unit</p>
+    <p>Executes instructions and performs arithmetic,
+    logical and control operations.</p>
+    <span class="tag">CPU.hdl</span>
+  </div>
+
+  <div class="panel">
+    <h3>02 · Memory</h3>
+    <p class="muted">Memory Management</p>
+    <p>Provides RAM, screen memory and keyboard
+    memory-mapped access.</p>
+    <span class="tag">Memory.hdl</span>
+  </div>
+
+  <div class="panel">
+    <h3>03 · Computer</h3>
+    <p class="muted">Top-Level Integration</p>
+    <p>Connects the CPU and memory components.</p>
+    <span class="tag">Computer.hdl</span>
+  </div>
+
+  <div class="panel">
+    <h3>04 · Assembler</h3>
+    <p class="muted">Instruction Translation</p>
+    <p>Converts Hack Assembly instructions into
+    16-bit binary machine code.</p>
+    <span class="tag">assembler.py</span>
+  </div>
+
+</div>
+
+<div class="panel">
+  <h3>System Workflow</h3>
+  <div class="code">
+    Hack Assembly (.asm)
+    <br>↓
+    Python Two-Pass Assembler
+    <br>↓
+    Hack Machine Code (.hack)
+    <br>↓
+    Hack Computer / CPU
+    <br>↓
+    Screen Output
+  </div>
+</div>
+
+</section>
+
+<!-- ASSEMBLER -->
+<section id="assembler">
+
+<div class="eyebrow">SOFTWARE COMPONENT</div>
+<h1>Hack Assembler</h1>
+<p class="subtitle">
+  Custom two-pass assembler developed using Python 3.
+</p>
+
+<div class="panel">
+  <h3>Pass 1 — Symbol Resolution</h3>
+  <p class="muted">
+    Identifies labels and records their instruction addresses.
+  </p>
+
+  <h3>Pass 2 — Machine Code Generation</h3>
+  <p class="muted">
+    Converts A-instructions and C-instructions into binary.
+  </p>
+</div>
+
+<div class="panel">
+  <h3>Execute Assembler</h3>
+  <div class="code">python assembler.py Box.asm</div>
+  <p class="muted">Verified output from the project terminal:</p>
+  <div class="code">
+    [OK] Assembled 53 instructions → Box.hack
+    <br>[OK] Wrote 6 labels and 5 variables → symbols.txt
+  </div>
+</div>
+
+<div class="panel">
+  <h3>Generated Files</h3>
+  <span class="tag">Box.asm</span>
+  <span class="tag">Box.hack</span>
+  <span class="tag">symbols.txt</span>
+</div>
+
+</section>
+
+<!-- SIMULATOR -->
+<section id="simulator">
+
+<div class="eyebrow">INTERACTIVE DEMONSTRATION</div>
+<h1>Hack Computer Simulator</h1>
+<p class="subtitle">
+  Demonstrate the keyboard-controlled Box drawing program.
+</p>
+
+<div class="panel">
+  <iframe src="visual_preview.html"
+    title="Hack Computer Screen Simulator">
+  </iframe>
+
+  <p class="muted">
+    Use the simulator controls to draw, clear or lock the box.
+  </p>
+
+  <a class="action" href="visual_preview.html" target="_blank">
+    Open Simulator in New Tab ↗
+  </a>
+</div>
+
+</section>
+
+<!-- TESTING -->
+<section id="testing">
+
+<div class="eyebrow">VALIDATION</div>
+<h1>Benchmark Test Results</h1>
+<p class="subtitle">
+  Actual results from the local compare.py execution.
+</p>
+
+<div class="cards">
+  <div class="card">
+    <div class="number" style="color:#4ade80">4/4</div>
+    <p>Benchmarks passed</p>
+  </div>
+
+  <div class="card">
+    <div class="number">27,530</div>
+    <p>Instructions compared</p>
+  </div>
+</div>
+
+<div class="panel">
+  <table>
+    <tr>
+      <th>BENCHMARK</th>
+      <th>INSTRUCTIONS</th>
+      <th>RESULT</th>
+    </tr>
+
+    <tr>
+      <td>Add</td>
+      <td>6</td>
+      <td class="pass">✓ PASSED</td>
+    </tr>
+
+    <tr>
+      <td>Max</td>
+      <td>16</td>
+      <td class="pass">✓ PASSED</td>
+    </tr>
+
+    <tr>
+      <td>Rect</td>
+      <td>25</td>
+      <td class="pass">✓ PASSED</td>
+    </tr>
+
+    <tr>
+      <td>Pong</td>
+      <td>27,483</td>
+      <td class="pass">✓ PASSED</td>
+    </tr>
+  </table>
+</div>
+
+<div class="panel">
+  <h3>Run Tests Again</h3>
+  <div class="code">python compare.py</div>
+</div>
+
+</section>
+
+<!-- PARAMETERS -->
+<section id="parameters">
+
+<div class="eyebrow">PERSONAL PARAMETER</div>
+<h1>Parameter Calculations</h1>
+<p class="subtitle">Personal parameter K = 63.</p>
+
+<div class="panel">
+  <table>
+    <tr><td>Personal Parameter</td><td><b>K = 63</b></td></tr>
+    <tr><td>Starting Screen Row</td><td>63</td></tr>
+    <tr><td>Box Width</td><td>16 × (63 mod 4 + 1) = 64 px</td></tr>
+    <tr><td>Box Height</td><td>20 rows</td></tr>
+    <tr><td>Words per Row</td><td>4</td></tr>
+    <tr><td>Starting Address</td><td>16384 + 32 × 63 = 18400</td></tr>
+    <tr><td>Last Row Address</td><td>19008 (Row 82)</td></tr>
+    <tr><td>Extra Feature</td><td>63 mod 3 = 0</td></tr>
+  </table>
+</div>
+
+<div class="panel">
+  <h3>Screen Memory Calculation</h3>
+  <div class="code">
+    SCREEN = 16384
+    <br>Start = SCREEN + 32 × K
+    <br>Start = 16384 + 2016
+    <br>Start = 18400
+  </div>
+</div>
+
+</section>
+
+<!-- DOCUMENTATION -->
+<section id="documentation">
+
+<div class="eyebrow">PROJECT RESOURCES</div>
+<h1>Documentation & Source Files</h1>
+<p class="subtitle">
+  Access the project's source code and documentation.
+</p>
+
+<div class="panel">
+  <h3>Hardware Source Code</h3>
+  <p><a class="action" href="CPU.hdl">CPU.hdl</a></p>
+  <p><a class="action" href="Memory.hdl">Memory.hdl</a></p>
+  <p><a class="action" href="Computer.hdl">Computer.hdl</a></p>
+</div>
+
+<div class="panel">
+  <h3>Software Source Code</h3>
+  <p><a class="action" href="assembler.py">assembler.py</a></p>
+  <p><a class="action" href="Box.asm">Box.asm</a></p>
+  <p><a class="action" href="Box.hack">Box.hack</a></p>
+  <p><a class="action" href="symbols.txt">symbols.txt</a></p>
+  <p><a class="action" href="compare.py">compare.py</a></p>
+</div>
+
+<div class="panel">
+  <h3>Project Reports</h3>
+  <p><a class="action" href="NOTES.md">Viva Notes</a></p>
+  <p><a class="action" href="REPORT_CONTENT.md">Report Content</a></p>
+  <p><a class="action"
+    href="Capstone_Report_Shreya_Chauhan.pdf"
+    target="_blank">Project PDF Report</a></p>
+</div>
+
+</section>
+
+</main>
+</div>
+
+<footer>
+  NAND2Tetris I · Hack Computer Capstone Project
+  <br><br>
+  School of Engineering & Technology · K.R. Mangalam University
+</footer>
+
+<script>
+function showPage(id, button) {
+
+  document.querySelectorAll("main section").forEach(section => {
+    section.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+
+  document.querySelectorAll("nav button").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  if(button) {
+    button.classList.add("active");
+  }
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+</script>
+
+</body>
+</html>
