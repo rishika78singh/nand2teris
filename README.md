@@ -2,8 +2,8 @@
 
 **Course:** Nand to Tetris – I (ETCNTC301)  
 **School:** School of Engineering & Technology, K.R. Mangalam University  
-**Student Name:** Shreya Chauhan  
-**Roll Number:** 2501730363  
+**Student Name:** Rishika singh  
+**Roll Number:** 2501730405
 **Personal Parameter (K):** `63` (Last two digits of Roll Number)
 
 ---
